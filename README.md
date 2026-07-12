@@ -58,40 +58,51 @@ Unduh berkas proyek dari GitHub ke komputer lokal Anda dengan menjalankan perint
 git clone
 
 cd kost-hub
+```
 
 ---
 
 ### 2. Instalasi Dependency Backend & Frontend
 Instal semua pustaka PHP yang dibutuhkan melalui Composer, serta pustaka JavaScript menggunakan NP
 
+```bash
 composer install
 npm install
+```
 
 ---
 
 ### 3. Konfigurasi Environment & Application Key
 Salin file konfigurasi .env.example bawaan menjadi file .env aktif, lalu buat kunci keamanan aplikasi baru:
 
+```bash
 cp .env.example .env
 php artisan key:generate
+```
 
 Buka file .env yang baru dibuat menggunakan kode editor, lalu sesuaikan bagian DB_DATABASE, DB_USERNAME, dan DB_PASSWORD dengan konfigurasi server database lokal Anda.
 
 ### 4. Jalankan Migrasi Database
 Buat seluruh struktur tabel database yang dibutuhkan oleh aplikasi dengan menjalankan perintah migrasi:
 
+```bash
 php artisan migrate
+```
 
 ### 5. Hubungkan Storage Symlink
 Langkah Wajib: Jalankan perintah ini agar semua foto profil dan bukti transfer pembayaran yang diunggah oleh pengguna dapat dibaca secara publik oleh browser:
 
+```bash
 php artisan storage:link
+```
 
 ### 6. Kompilasi Aset Frontend & Jalankan Server
 Kompilasi seluruh file Tailwind CSS/Flux UI, kemudian jalankan server lokal Laravel:
 
+```bash
 npm run build
 php artisan serve
+```
 
 Buka alamat http://127.0.0.1:8000 di browser Anda untuk mulai menjelajahi aplikasi!
 
